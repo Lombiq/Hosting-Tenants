@@ -1,5 +1,4 @@
 using Lombiq.Tests.UI.Services;
-using Microsoft.Extensions.Logging;
 using OrchardCore.FileStorage;
 using OrchardCore.Media.Core.Helpers;
 using System.Threading.Tasks;
@@ -27,7 +26,6 @@ public static class MediaStorageManagementExtensions
         var permittedErrorMessage =
             $"You tried to upload a file that requires {FileSizeHelpers.FormatAsBytes(maximumStorageQuotaBytes)}";
         configuration.AppLogFilters[nameof(SetMediaStorageManagementOptionsForUITest)] = logEntry =>
-            logEntry.Level >= LogLevel.Error &&
             !(logEntry.Exception is FileStoreException && logEntry.Exception.Message.Contains(permittedErrorMessage));
     }
 }
