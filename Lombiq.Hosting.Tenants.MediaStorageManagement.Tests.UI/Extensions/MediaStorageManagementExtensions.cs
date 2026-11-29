@@ -1,10 +1,7 @@
-using Lombiq.Tests.UI.Extensions;
 using Lombiq.Tests.UI.Services;
-using Microsoft.Extensions.Logging;
 using OrchardCore.FileStorage;
 using OrchardCore.Media.Core.Helpers;
 using System.Threading.Tasks;
-using Xunit;
 
 namespace Lombiq.Hosting.Tenants.MediaStorageManagement.Tests.UI.Extensions;
 
@@ -28,10 +25,7 @@ public static class MediaStorageManagementExtensions
         // Exceeding the upload file upload limit causes an error log. This is expected.
         var permittedErrorMessage =
             $"You tried to upload a file that requires {FileSizeHelpers.FormatAsBytes(maximumStorageQuotaBytes)}";
-        configuration.AssertAppLogsAsync = app => app.LogsShouldNotContainAsync(
-            logEntry =>
-                logEntry.Level >= LogLevel.Error &&
-                !(logEntry.Exception is FileStoreException && logEntry.Exception.Message.Contains(permittedErrorMessage)),
-            TestContext.Current.CancellationToken);
+        configuration.AppLogFilters[nameof(SetMediaStorageManagementOptionsForUITest)] = logEntry =>
+            !(logEntry.Exception is FileStoreException && logEntry.Exception.Message.Contains(permittedErrorMessage));
     }
 }
