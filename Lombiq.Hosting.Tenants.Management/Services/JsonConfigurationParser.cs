@@ -10,10 +10,10 @@ namespace Lombiq.Hosting.Tenants.Management.Services;
 
 public class JsonConfigurationParser
 {
-    private readonly Dictionary<string, string> _configurationData = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string?> _configurationData = new(StringComparer.OrdinalIgnoreCase);
     private readonly Stack<string> _paths = new();
 
-    public IDictionary<string, string> ParseConfiguration(string inputJson)
+    public IDictionary<string, string?> ParseConfiguration(string inputJson)
     {
         var jsonDocumentOptions = new JsonDocumentOptions
         {

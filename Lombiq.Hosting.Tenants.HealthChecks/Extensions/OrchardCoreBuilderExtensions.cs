@@ -18,7 +18,7 @@ public static class OrchardCoreBuilderExtensions
     /// </summary>
     public static OrchardCoreBuilder EnableTenantHealthChecks(
         this OrchardCoreBuilder orchardCoreBuilder,
-        IConfiguration configuration) =>
+        IConfiguration? configuration) =>
         configuration == null || configuration.GetValue(ConfigurationKeys.IsEnabled, defaultValue: false)
             ? orchardCoreBuilder
                 .AddTenantFeatures(HealthChecksFeatureIds.AllTenants)

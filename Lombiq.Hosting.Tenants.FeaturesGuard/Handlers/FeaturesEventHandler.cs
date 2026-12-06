@@ -133,8 +133,8 @@ public sealed class FeaturesEventHandler : ModularTenantEvents, IFeatureEventHan
     {
         if (!conditionallyEnabledFeatures.Any())
         {
-            featuresToEnable = null;
-            featuresToDisable = null;
+            featuresToEnable = [];
+            featuresToDisable = [];
             return false;
         }
 
