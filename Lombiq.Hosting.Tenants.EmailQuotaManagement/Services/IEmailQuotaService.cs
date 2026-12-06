@@ -17,7 +17,7 @@ public interface IEmailQuotaService
     /// <summary>
     /// Checks if the email quota should be enforced.
     /// </summary>
-    Task<bool> ShouldEnforceEmailQuotaAsync(string providerName = null);
+    Task<bool> ShouldEnforceEmailQuotaAsync(string? providerName = null);
 
     /// <summary>
     /// Checks if the current email usage is over monthly limit, returns a <see cref="QuotaResult"/> object that

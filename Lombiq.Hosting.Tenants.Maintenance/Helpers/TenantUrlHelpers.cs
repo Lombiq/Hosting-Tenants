@@ -18,7 +18,7 @@ internal static class TenantUrlHelpers
         string valueForDefaultTenant,
         string valueForAnyTenant,
         ShellSettings shellSettings,
-        IDictionary<string, string> valueForTenantByName = null)
+        IDictionary<string, string>? valueForTenantByName = null)
     {
         var evaluatedValue = string.Empty;
 

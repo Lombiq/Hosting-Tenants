@@ -70,7 +70,7 @@ public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
 
     public void Dispose() => _serviceProvider?.Dispose();
 
-    private ServiceProvider CreateServiceProvider(IMediaFileStoreCacheFileProvider cacheProvider = null)
+    private ServiceProvider CreateServiceProvider(IMediaFileStoreCacheFileProvider? cacheProvider = null)
     {
         var services = new ServiceCollection();
 
