@@ -29,7 +29,7 @@ public class MaintenanceTaskExecutionData : Entity
     }
 
     public bool IsWarning => Error?.StartsWithOrdinal(WarningPrefix) == true;
-    public string Error { get; set; }
+    public string? Error { get; set; }
     public string BuildVersion { get; set; }
     public string OrchardVersion { get; set; }
 
