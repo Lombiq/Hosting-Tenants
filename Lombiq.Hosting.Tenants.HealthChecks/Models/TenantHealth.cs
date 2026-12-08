@@ -6,14 +6,14 @@ namespace Lombiq.Hosting.Tenants.HealthChecks.Models;
 
 public class TenantHealth : Entity
 {
-    public string TenantName { get; set; }
+    public required string TenantName { get; set; }
     public bool IsHealthy { get; set; }
     public IDictionary<string, string> Report { get; init; } = new Dictionary<string, string>();
 }
 
 public class TenantHealthIndex : MapIndex
 {
-    public string TenantName { get; set; }
+    public required string TenantName { get; set; }
     public bool IsHealthy { get; set; }
 }
 

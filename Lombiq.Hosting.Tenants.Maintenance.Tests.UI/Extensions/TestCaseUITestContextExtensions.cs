@@ -104,7 +104,7 @@ public static class TestCaseUITestContextExtensions
         await context.Application.UsingScopeServiceProviderAsync(async serviceProvider =>
         {
             var userManager = serviceProvider.GetRequiredService<UserManager<IUser>>();
-            var user = (User)await userManager.FindByNameAsync(TestUser.UserName);
+            var user = (User)(await userManager.FindByNameAsync(TestUser.UserName))!;
             user.RoleNames.ShouldContain(Administrator);
         });
     }
@@ -134,8 +134,8 @@ public static class TestCaseUITestContextExtensions
 
             var userManager = serviceProvider.GetRequiredService<UserManager<IUser>>();
 
-            var testUser = (User)await userManager.FindByNameAsync(TestUser.UserName);
-            testUser!.UserName.ShouldBe(TestUser.UserName);
+            var testUser = (User)(await userManager.FindByNameAsync(TestUser.UserName))!;
+            testUser.UserName.ShouldBe(TestUser.UserName);
             testUser.Email.ShouldBe(TestUser.Email);
 
             var foundUser = await userManager.FindByNameAsync(DefaultUser.UserName);

@@ -17,6 +17,11 @@ public sealed class AdminMenu : AdminMenuNavigationProviderBase
 
     protected override void Build(NavigationBuilder builder)
     {
+        if (_hca.HttpContext is not { } httpContext)
+        {
+            return;
+        }
+
         // Don't add the menu item on non-default tenants.
         if (!_shellSettings.IsDefaultShell())
         {
@@ -28,7 +33,7 @@ public sealed class AdminMenu : AdminMenuNavigationProviderBase
                 .AddClass("menu-multitenancy")
                 .Add(T["Health Checks"], T["Health Checks"].PrefixPosition(), healthChecks => healthChecks
                     .Permission(HealthChecksPermissions.ViewHealthChecks)
-                    .ActionTask<AdminController>(_hca.HttpContext, controller => controller.Index())
+                    .ActionTask<AdminController>(httpContext, controller => controller.Index())
                     .Id("health-checks")
                     .LocalNav())
             );

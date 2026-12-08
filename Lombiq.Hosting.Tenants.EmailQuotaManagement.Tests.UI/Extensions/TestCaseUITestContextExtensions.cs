@@ -100,8 +100,8 @@ public static class TestCaseUITestContextExtensions
         var by = By.CssSelector(".alert-warning[data-email-quota-max][data-email-quota-used]");
 
         var element = context.Get(by);
-        var max = int.Parse(element.GetAttribute("data-email-quota-max"), CultureInfo.InvariantCulture);
-        var used = int.Parse(element.GetAttribute("data-email-quota-used"), CultureInfo.InvariantCulture);
+        var max = int.Parse(element.GetAttribute("data-email-quota-max").ShouldNotBeNull(), CultureInfo.InvariantCulture);
+        var used = int.Parse(element.GetAttribute("data-email-quota-used").ShouldNotBeNull(), CultureInfo.InvariantCulture);
 
         max.ShouldBe(maximumEmailQuota);
         used.ShouldBe(currentEmailCount);
