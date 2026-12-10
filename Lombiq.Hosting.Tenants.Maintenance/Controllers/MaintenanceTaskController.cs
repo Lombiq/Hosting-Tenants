@@ -76,14 +76,14 @@ public class MaintenanceTaskController : Controller
                     H["The \"{0}\" maintenance task's provider did not start. This should not be possible.", id]);
                 break;
             case true:
-                var seconds = (result.ExecutionEndUtc - result.ExecutionTimeUtc)?.TotalSeconds;
+                var seconds = (result.ExecutionEndUtc - result.ExecutionTimeUtc)?.TotalSeconds ?? 0;
                 await _notifier.SuccessAsync(
                     H["The \"{0}\" maintenance task ran to completion in {1:0.##} seconds.", id, seconds]);
                 break;
             default:
                 await _notifier.AddAsync(
                     result.IsWarning ? NotifyType.Warning : NotifyType.Error,
-                    H["The \"{0}\" maintenance task failed with the following error: {1}", id, result.Error]);
+                    H["The \"{0}\" maintenance task failed with the following error: {1}", id, result.Error ?? string.Empty]);
                 break;
         }
 

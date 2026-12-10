@@ -40,16 +40,15 @@ public sealed class TenantsIndexFilter : IAsyncResultFilter
         if (context.IsNotFullViewRendering() ||
             !context.IsTenantEditRoute() ||
             !await _authorizationService.AuthorizeAsync(
-                _hca.HttpContext.User,
+                _hca.HttpContext?.User,
                 TenantAdminPermissions.LoginAsAdmin))
         {
             await next();
             return;
         }
 
-        var shellSettings = _shellHost.GetSettings(context.RouteData.Values["Id"].ToString());
-        if (shellSettings != null &&
-            shellSettings.State == TenantState.Running &&
+        var shellSettings = _shellHost.GetSettings(context.RouteData.Values["Id"]?.ToString());
+        if (shellSettings is { State: TenantState.Running } &&
             !shellSettings.Name.EqualsOrdinalIgnoreCase(ShellSettings.DefaultShellName))
         {
             await _layoutAccessor.AddShapeToZoneAsync(
