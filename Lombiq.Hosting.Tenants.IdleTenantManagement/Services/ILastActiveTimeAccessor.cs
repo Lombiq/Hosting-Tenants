@@ -19,7 +19,7 @@ public interface ILastActiveTimeAccessor
     /// <summary>
     /// Updates the LastActiveDateTimeUtc to the latest request's time.
     /// </summary>
-    void Update(IClock clock);
+    void Update(IClock? clock);
 }
 
 public class LastActiveTimeAccessor : ILastActiveTimeAccessor
@@ -38,5 +38,8 @@ public class LastActiveTimeAccessor : ILastActiveTimeAccessor
         LastActiveDateTimeUtc = clock.UtcNow;
     }
 
-    public void Update(IClock clock) => LastActiveDateTimeUtc = clock.UtcNow;
+    public void Update(IClock? clock)
+    {
+        if (clock is not null) LastActiveDateTimeUtc = clock.UtcNow;
+    }
 }

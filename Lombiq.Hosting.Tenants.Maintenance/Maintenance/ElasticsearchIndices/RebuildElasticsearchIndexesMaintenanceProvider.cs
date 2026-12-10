@@ -35,7 +35,7 @@ public class RebuildElasticsearchIndexesMaintenanceProvider : MaintenanceProvide
     public override Task ExecuteAsync(MaintenanceTaskExecutionContext context) =>
         ResetAsync(_indexProfileManager, _indexProfileStore, _elasticsearchIndexManager);
 
-    private bool ShouldExecute(MaintenanceTaskExecutionData latest)
+    private bool ShouldExecute(MaintenanceTaskExecutionData? latest)
     {
         if (_options.Value.RebuildMaintenanceIsEnabled && latest?.IsSuccess != true)
         {
