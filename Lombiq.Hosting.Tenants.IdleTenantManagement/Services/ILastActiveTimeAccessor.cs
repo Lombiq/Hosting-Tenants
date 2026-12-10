@@ -34,7 +34,7 @@ public class LastActiveTimeAccessor : ILastActiveTimeAccessor
 
     public LastActiveTimeAccessor(IServiceProvider serviceProvider)
     {
-        var clock = serviceProvider.GetService<IClock>();
+        var clock = serviceProvider.GetRequiredService<IClock>();
         LastActiveDateTimeUtc = clock.UtcNow;
     }
 
