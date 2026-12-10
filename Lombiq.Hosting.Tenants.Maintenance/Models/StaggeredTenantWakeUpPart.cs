@@ -69,7 +69,7 @@ public class StaggeredTenantWakeUpPart : ContentPart
             ProgressPercentage = 0;
 
             // This is needed because the dictionary won't be cleared with a simple Clear() and .Apply().
-            ErrorLogs = null;
+            ErrorLogs = null!;
             this.Apply();
             ErrorLogs = new Dictionary<string, string>();
         }

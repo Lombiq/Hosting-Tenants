@@ -35,8 +35,12 @@ public class RemoveUsersMaintenanceProvider : MaintenanceProviderBase
 
     public override async Task ExecuteAsync(MaintenanceTaskExecutionContext context)
     {
-        var users = (await _session.Query<User>().ListAsync())
-            .Where(user => user.Email.EndsWith($"@{_options.Value.EmailDomain}", StringComparison.InvariantCulture));
+        var users = await _session.Query<User>().ListAsync();
+
+        if (!string.IsNullOrEmpty(_options.Value.EmailDomain))
+        {
+            users = users.Where(user => user.Email.EndsWithOrdinalIgnoreCase($"@{_options.Value.EmailDomain}"));
+        }
 
         foreach (var user in users)
         {

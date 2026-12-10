@@ -13,7 +13,7 @@ namespace Lombiq.Hosting.Tenants.Maintenance.Tests.Maintenance;
 
 public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
 {
-    private ServiceProvider _serviceProvider;
+    private ServiceProvider? _serviceProvider;
 
     [Theory]
     [InlineData(false, "1.0.0", "2.0.0", false)]
@@ -22,7 +22,7 @@ public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
     [InlineData(true, null, "2.0.0", true)]
     public async Task ShouldExecuteShouldConsiderOptionsAndBuildVersion(
         bool isEnabled,
-        string latestBuildVersion,
+        string? latestBuildVersion,
         string currentBuildVersion,
         bool expected)
     {
@@ -34,8 +34,18 @@ public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
         {
             LatestExecution = latestBuildVersion == null
                 ? null
-                : new MaintenanceTaskExecutionData { BuildVersion = latestBuildVersion },
-            CurrentExecution = new MaintenanceTaskExecutionData { BuildVersion = currentBuildVersion },
+                : new MaintenanceTaskExecutionData
+                {
+                    MaintenanceId = string.Empty,
+                    BuildVersion = latestBuildVersion,
+                    OrchardVersion = string.Empty,
+                },
+            CurrentExecution = new MaintenanceTaskExecutionData
+            {
+                MaintenanceId = string.Empty,
+                BuildVersion = currentBuildVersion,
+                OrchardVersion = string.Empty,
+            },
         };
 
         var shouldExecute = await provider.ShouldExecuteAsync(context);
@@ -53,7 +63,15 @@ public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
             Options.Create(new PurgeMediaCacheMaintenanceOptions { IsEnabled = true }),
             CreateServiceProvider(cacheProviderMock.Object));
 
-        await provider.ExecuteAsync(new MaintenanceTaskExecutionContext());
+        await provider.ExecuteAsync(new MaintenanceTaskExecutionContext
+        {
+            CurrentExecution = new()
+            {
+                MaintenanceId = string.Empty,
+                BuildVersion = string.Empty,
+                OrchardVersion = string.Empty,
+            },
+        });
 
         cacheProviderMock.Verify(provider => provider.PurgeAsync(), Times.Once);
     }
@@ -65,7 +83,15 @@ public sealed class PurgeMediaCacheMaintenanceProviderTests : IDisposable
             Options.Create(new PurgeMediaCacheMaintenanceOptions { IsEnabled = true }),
             CreateServiceProvider());
 
-        return provider.ExecuteAsync(new MaintenanceTaskExecutionContext());
+        return provider.ExecuteAsync(new MaintenanceTaskExecutionContext
+        {
+            CurrentExecution = new()
+            {
+                MaintenanceId = string.Empty,
+                BuildVersion = string.Empty,
+                OrchardVersion = string.Empty,
+            },
+        });
     }
 
     public void Dispose() => _serviceProvider?.Dispose();

@@ -10,7 +10,7 @@ public class StartStaggeredTenantWakeUpMaintenanceProvider : MaintenanceProvider
 {
     private readonly IStaggeredTenantWakeUpService _staggeredTenantWakeUpService;
 
-    private ContentItem _staggeredTenantWakeUp;
+    private ContentItem? _staggeredTenantWakeUp;
 
     public StartStaggeredTenantWakeUpMaintenanceProvider(IStaggeredTenantWakeUpService staggeredTenantWakeUpService) =>
         _staggeredTenantWakeUpService = staggeredTenantWakeUpService;
@@ -23,7 +23,7 @@ public class StartStaggeredTenantWakeUpMaintenanceProvider : MaintenanceProvider
 
     public override async Task ExecuteAsync(MaintenanceTaskExecutionContext context)
     {
-        var part = _staggeredTenantWakeUp.GetOrCreate<StaggeredTenantWakeUpPart>();
+        var part = _staggeredTenantWakeUp!.GetOrCreate<StaggeredTenantWakeUpPart>();
 
         // If there were no deployment since the latest run and the task is not finished, continue.
         // Else if the build version changes, start a new staggered tenant wake-up, because a new deployment happened.

@@ -10,7 +10,7 @@ public class MaintenanceTaskExecutionData : Entity
     private const string WarningPrefix = "WARN:";
 
     public int Id { get; set; }
-    public string MaintenanceId { get; set; }
+    public required string MaintenanceId { get; set; }
     public DateTime ExecutionTimeUtc { get; set; }
     public DateTime? ExecutionEndUtc { get; set; }
 
@@ -30,8 +30,8 @@ public class MaintenanceTaskExecutionData : Entity
 
     public bool IsWarning => Error?.StartsWithOrdinal(WarningPrefix) == true;
     public string? Error { get; set; }
-    public string BuildVersion { get; set; }
-    public string OrchardVersion { get; set; }
+    public required string BuildVersion { get; set; }
+    public required string OrchardVersion { get; set; }
 
     public void SetWarning(string text) =>
         Error = $"{WarningPrefix} {text}";
