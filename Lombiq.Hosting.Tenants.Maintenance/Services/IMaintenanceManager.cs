@@ -1,5 +1,3 @@
-#nullable enable
-
 using Lombiq.Hosting.Tenants.Maintenance.Models;
 using System.Threading.Tasks;
 
