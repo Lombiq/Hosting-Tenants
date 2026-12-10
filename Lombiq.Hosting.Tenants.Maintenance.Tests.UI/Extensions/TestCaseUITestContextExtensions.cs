@@ -64,7 +64,7 @@ public static class TestCaseUITestContextExtensions
             async () =>
             {
                 await context.ClickReliablyOnByLinkTextAsync("Staggered Tenant Wake-Up");
-                return context.Get(By.XPath("//div[@id='maintenance-progress-bar']/..")).Text == "100 %";
+                return context.GetText(By.XPath("//div[@id='maintenance-progress-bar']/..")) == "100 %";
             },
             TimeSpan.FromMinutes(1),
             TimeSpan.FromSeconds(1));

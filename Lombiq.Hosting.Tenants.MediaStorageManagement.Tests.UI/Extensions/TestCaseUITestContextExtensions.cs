@@ -42,15 +42,13 @@ public static class TestCaseUITestContextExtensions
             {
                 await context.ClickReliablyOnAsync(By.CssSelector("body"));
                 var isPending =
-                    context.Get(By.ClassName("upload-list").Safely()) is not { } uploadList ||
-                    !uploadList.Text.Contains("(Pending: 1)");
+                    !context.GetText(By.ClassName("upload-list").Safely()).Contains("(Pending: 1)");
                 return isPending || context.Exists(By.CssSelector(".text-danger").Safely());
             });
 
             await context.ClickReliablyOnAsync(By.CssSelector(".text-danger"));
             context
-                .Get(By.CssSelector(".error-message"))
-                .Text
+                .GetText(By.CssSelector(".error-message"))
                 .ShouldContain($"Error: You may only store {uploadSizeMegabytes.ToTechnicalString()} MB");
         }
         finally
