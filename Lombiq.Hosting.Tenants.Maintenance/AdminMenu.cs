@@ -13,13 +13,17 @@ public sealed class AdminMenu : AdminMenuNavigationProviderBase
     {
     }
 
-    protected override void Build(NavigationBuilder builder) =>
+    protected override void Build(NavigationBuilder builder)
+    {
+        if (_hca.HttpContext is not { } context) return;
+
         builder
             .Add(T["Tools"], tenancy => tenancy
                 .Add(T["Maintenance Task Executions"], T["Maintenance Task Executions"].PrefixPosition(), executions => executions
                     .Permission(MaintenancePermissions.ViewMaintenanceTaskExecutions)
-                    .ActionTask<MaintenanceTaskController>(_hca.HttpContext, controller => controller.Index())
+                    .ActionTask<MaintenanceTaskController>(context, controller => controller.Index())
                     .Id("maintenance-task-executions")
                     .LocalNav())
             );
+    }
 }
