@@ -1,4 +1,3 @@
-using Atata;
 using Lombiq.Hosting.Tenants.Admin.Login.Constants;
 using Lombiq.Tests.UI.Extensions;
 using Lombiq.Tests.UI.Models;

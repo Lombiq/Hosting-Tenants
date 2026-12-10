@@ -7,12 +7,9 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.Configuration;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
-using OrchardCore.Environment.Shell.Configuration;
-using OrchardCore.Locking.Distributed;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Tenants.Controllers;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -31,8 +28,6 @@ public sealed class ShellSettingsEditorController : Controller
     public ShellSettingsEditorController(
         IAuthorizationService authorizationService,
         IShellHost shellHost,
-        IShellConfigurationSources shellConfigurationSources,
-        IDistributedLock distributedLock,
         INotifier notifier,
         IHtmlLocalizer<ShellSettingsEditorController> htmlLocalizer)
     {
