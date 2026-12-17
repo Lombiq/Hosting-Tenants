@@ -62,6 +62,6 @@ public class UpdateEnabledFeaturesMaintenanceProvider : MaintenanceProviderBase
         return ValueTask.CompletedTask;
     }
 
-    private static string[] ReplaceAndSplitByCommas(string input) =>
+    private static string[]? ReplaceAndSplitByCommas(string? input) =>
         input?.Replace(" ", string.Empty).SplitByCommas();
 }

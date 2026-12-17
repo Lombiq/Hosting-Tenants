@@ -30,7 +30,7 @@ public class ReportingHealthCheckService : HealthCheckService
     }
 
     public async override Task<HealthReport> CheckHealthAsync(
-        Func<HealthCheckRegistration, bool> predicate,
+        Func<HealthCheckRegistration, bool>? predicate,
         CancellationToken cancellationToken = default)
     {
         var report = await _healthCheckService.CheckHealthAsync(predicate, cancellationToken);
@@ -93,7 +93,7 @@ public class ReportingHealthCheckService : HealthCheckService
         tenantHealth.Report.SetItems(report
             .Entries
             .Where(pair => !IsHealthy(pair.Value.Status))
-            .ToDictionary(pair => pair.Key, pair => pair.Value.Description));
+            .ToDictionary(pair => pair.Key, pair => pair.Value.Description ?? string.Empty));
 
         if (!tenantHealth.IsHealthy)
         {

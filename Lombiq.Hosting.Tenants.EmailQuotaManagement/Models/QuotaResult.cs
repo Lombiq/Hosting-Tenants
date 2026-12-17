@@ -2,6 +2,6 @@
 
 public class QuotaResult
 {
-    public EmailQuota EmailQuota { get; set; }
+    public required EmailQuota EmailQuota { get; set; }
     public bool IsOverQuota { get; set; }
 }

@@ -17,7 +17,7 @@ public static class TestCaseUITestContextExtensions
         await context.GoToHomePageAsync();
 
         // The easiest way to check the response header during UI testing is with JavaScript by sending a GET request.
-        var isHeaderPresent = context.Driver.ExecuteAsyncScript(@"
+        var isHeaderPresent = context.Driver.ShouldNotBeNull().ExecuteAsyncScript(@"
             const callback = arguments[arguments.length - 1];
             const xhr = new XMLHttpRequest();
             xhr.open('GET', window.location.href);

@@ -7,12 +7,12 @@ namespace Lombiq.Hosting.Tenants.Maintenance.Indexes;
 
 public class MaintenanceTaskExecutionIndex : MapIndex
 {
-    public string MaintenanceId { get; set; }
+    public string? MaintenanceId { get; set; }
     public DateTime ExecutionTimeUtc { get; set; }
     public DateTime? ExecutionEndUtc { get; set; }
     public bool IsSuccess { get; set; }
-    public string BuildVersion { get; set; }
-    public string OrchardVersion { get; set; }
+    public string? BuildVersion { get; set; }
+    public string? OrchardVersion { get; set; }
 }
 
 public class MaintenanceTaskExecutionIndexProvider : IndexProvider<MaintenanceTaskExecutionData>

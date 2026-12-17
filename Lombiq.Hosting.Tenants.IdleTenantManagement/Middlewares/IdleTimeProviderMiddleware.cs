@@ -14,7 +14,7 @@ public class IdleTimeProviderMiddleware
 
     public Task InvokeAsync(HttpContext context, ILastActiveTimeAccessor lastActiveTimeAccessor)
     {
-        lastActiveTimeAccessor.Update(context.RequestServices.GetService<IClock>());
+        lastActiveTimeAccessor.Update(context.RequestServices.GetRequiredService<IClock>());
 
         return _next(context);
     }

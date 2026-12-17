@@ -11,20 +11,20 @@ internal static class TenantUrlHelpers
         "Globalization",
         "CA1308:Normalize strings to uppercase",
         Justification = "The tenant name is lowercase in the URL or request URL prefixes")]
-    public static string ReplaceTenantName(string url, string tenantName) =>
+    public static string? ReplaceTenantName(string? url, string tenantName) =>
         url?.Replace("{TenantName}", tenantName.ToLowerInvariant());
 
     public static string GetEvaluatedValueForTenant(
-        string valueForDefaultTenant,
-        string valueForAnyTenant,
+        string? valueForDefaultTenant,
+        string? valueForAnyTenant,
         ShellSettings shellSettings,
-        IDictionary<string, string> valueForTenantByName = null)
+        IDictionary<string, string>? valueForTenantByName = null)
     {
         var evaluatedValue = string.Empty;
 
         if (!string.IsNullOrEmpty(valueForAnyTenant))
         {
-            evaluatedValue = ReplaceTenantName(valueForAnyTenant, shellSettings.Name);
+            evaluatedValue = ReplaceTenantName(valueForAnyTenant, shellSettings.Name) ?? string.Empty;
         }
         else if (valueForTenantByName?.Any() == true)
         {
@@ -34,6 +34,8 @@ internal static class TenantUrlHelpers
             }
         }
 
-        return shellSettings.IsDefaultShell() ? valueForDefaultTenant : evaluatedValue;
+        return shellSettings.IsDefaultShell() && !string.IsNullOrEmpty(valueForDefaultTenant)
+            ? valueForDefaultTenant
+            : evaluatedValue;
     }
 }
