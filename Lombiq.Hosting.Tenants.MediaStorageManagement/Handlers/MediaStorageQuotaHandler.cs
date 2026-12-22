@@ -1,6 +1,5 @@
 using Lombiq.Hosting.Tenants.MediaStorageManagement.Service;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Media.Events;
 using System.Net.Http;
 using System.Threading.Tasks;
