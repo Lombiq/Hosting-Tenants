@@ -34,8 +34,8 @@ internal static class TenantUrlHelpers
             }
         }
 
-        return shellSettings.IsDefaultShell() && !string.IsNullOrEmpty(valueForDefaultTenant)
-            ? valueForDefaultTenant
+        return shellSettings.IsDefaultShell()
+            ? valueForDefaultTenant ?? string.Empty
             : evaluatedValue;
     }
 }
