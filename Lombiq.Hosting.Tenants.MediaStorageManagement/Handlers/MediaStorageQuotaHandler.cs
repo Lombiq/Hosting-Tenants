@@ -2,6 +2,7 @@ using Lombiq.Hosting.Tenants.MediaStorageManagement.Service;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Media.Events;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace Lombiq.Hosting.Tenants.MediaStorageManagement.Handlers;
@@ -15,7 +16,7 @@ public class MediaStorageQuotaHandler : IMediaEventHandler
 
     public async Task MediaPermittedStorageAsync(MediaPermittedStorageContext context)
     {
-        if (_hca.HttpContext?.RequestServices.GetService<IMediaStorageQuotaService>() is { } mediaStorageQuotaService)
+        if (_hca.GetService<IMediaStorageQuotaService>() is { } mediaStorageQuotaService)
         {
             context.Constrain(await mediaStorageQuotaService.GetRemainingMediaStorageQuotaBytesAsync());
         }
