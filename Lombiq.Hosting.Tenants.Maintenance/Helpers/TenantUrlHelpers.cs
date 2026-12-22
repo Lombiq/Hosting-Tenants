@@ -11,6 +11,7 @@ internal static class TenantUrlHelpers
         "Globalization",
         "CA1308:Normalize strings to uppercase",
         Justification = "The tenant name is lowercase in the URL or request URL prefixes")]
+    [return: NotNullIfNotNull(nameof(url))]
     public static string? ReplaceTenantName(string? url, string tenantName) =>
         url?.Replace("{TenantName}", tenantName.ToLowerInvariant());
 
@@ -24,7 +25,7 @@ internal static class TenantUrlHelpers
 
         if (!string.IsNullOrEmpty(valueForAnyTenant))
         {
-            evaluatedValue = ReplaceTenantName(valueForAnyTenant, shellSettings.Name) ?? string.Empty;
+            evaluatedValue = ReplaceTenantName(valueForAnyTenant, shellSettings.Name);
         }
         else if (valueForTenantByName?.Any() == true)
         {
