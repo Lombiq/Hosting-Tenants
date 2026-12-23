@@ -7,6 +7,7 @@ using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -62,6 +63,7 @@ public class UpdateEnabledFeaturesMaintenanceProvider : MaintenanceProviderBase
         return ValueTask.CompletedTask;
     }
 
-    private static string[] ReplaceAndSplitByCommas(string input) =>
+    [return: NotNullIfNotNull(nameof(input))]
+    private static string[]? ReplaceAndSplitByCommas(string? input) =>
         input?.Replace(" ", string.Empty).SplitByCommas();
 }

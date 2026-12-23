@@ -64,7 +64,7 @@ public static class TestCaseUITestContextExtensions
             async () =>
             {
                 await context.ClickReliablyOnByLinkTextAsync("Staggered Tenant Wake-Up");
-                return context.Get(By.XPath("//div[@id='maintenance-progress-bar']/..")).Text == "100 %";
+                return context.GetText(By.XPath("//div[@id='maintenance-progress-bar']/..")) == "100 %";
             },
             TimeSpan.FromMinutes(1),
             TimeSpan.FromSeconds(1));
@@ -104,7 +104,7 @@ public static class TestCaseUITestContextExtensions
         await context.Application.UsingScopeServiceProviderAsync(async serviceProvider =>
         {
             var userManager = serviceProvider.GetRequiredService<UserManager<IUser>>();
-            var user = (User)await userManager.FindByNameAsync(TestUser.UserName);
+            var user = (User)(await userManager.FindByNameAsync(TestUser.UserName))!;
             user.RoleNames.ShouldContain(Administrator);
         });
     }
@@ -134,8 +134,8 @@ public static class TestCaseUITestContextExtensions
 
             var userManager = serviceProvider.GetRequiredService<UserManager<IUser>>();
 
-            var testUser = (User)await userManager.FindByNameAsync(TestUser.UserName);
-            testUser!.UserName.ShouldBe(TestUser.UserName);
+            var testUser = (User)(await userManager.FindByNameAsync(TestUser.UserName))!;
+            testUser.UserName.ShouldBe(TestUser.UserName);
             testUser.Email.ShouldBe(TestUser.Email);
 
             var foundUser = await userManager.FindByNameAsync(DefaultUser.UserName);

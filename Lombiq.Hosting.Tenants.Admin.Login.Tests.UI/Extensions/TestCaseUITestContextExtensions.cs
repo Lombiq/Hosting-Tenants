@@ -1,4 +1,3 @@
-using Atata;
 using Lombiq.Hosting.Tenants.Admin.Login.Constants;
 using Lombiq.Tests.UI.Extensions;
 using Lombiq.Tests.UI.Models;
@@ -34,7 +33,7 @@ public static class TestCaseUITestContextExtensions
         context.SwitchToLastWindow();
 
         // Verify that we have landed in the tenant's admin menu.
-        context.Driver.Url.ShouldContain($"/{tenantName}{context.AdminUrlPrefix}");
+        context.GetCurrentUri().AbsoluteUri.ShouldContain($"/{tenantName}{context.AdminUrlPrefix}");
         context.Exists(By.XPath("//h4[contains(., 'Welcome to Orchard Core')]"));
         context.Exists(By.XPath("//a[contains(@class, 'navbar-brand')]//span[contains(., 'Test Tenant Title')]"));
         context

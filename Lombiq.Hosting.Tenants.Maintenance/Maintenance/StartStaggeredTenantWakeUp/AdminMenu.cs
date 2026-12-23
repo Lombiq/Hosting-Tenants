@@ -17,7 +17,7 @@ public sealed class AdminMenu : AdminMenuNavigationProviderBase
     protected override void Build(NavigationBuilder builder)
     {
         // Don't add the menu item on non-default tenants.
-        if (!_shellSettings.IsDefaultShell())
+        if (_hca.HttpContext == null || !_shellSettings.IsDefaultShell())
         {
             return;
         }

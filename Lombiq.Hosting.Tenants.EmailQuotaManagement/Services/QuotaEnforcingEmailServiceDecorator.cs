@@ -37,7 +37,7 @@ public class QuotaEnforcingEmailServiceDecorator : IEmailService
         _emailQuotaSubjectService = emailQuotaSubjectService;
     }
 
-    public async Task<Result> SendAsync(MailMessage message, string providerName = null, CancellationToken cancellationToken = default)
+    public async Task<Result> SendAsync(MailMessage message, string? providerName = null, CancellationToken cancellationToken = default)
     {
         if (!await _emailQuotaService.ShouldEnforceEmailQuotaAsync(providerName))
         {

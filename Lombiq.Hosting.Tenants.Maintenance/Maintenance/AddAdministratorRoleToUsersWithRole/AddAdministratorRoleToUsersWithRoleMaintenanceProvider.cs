@@ -38,7 +38,7 @@ public class AddAdministratorRoleToUsersWithRoleMaintenanceProvider : Maintenanc
 
     public override async Task ExecuteAsync(MaintenanceTaskExecutionContext context)
     {
-        if (await _roleManager.FindByNameAsync(_options.Value.Role) is not Role role)
+        if (_options.Value.Role == null || await _roleManager.FindByNameAsync(_options.Value.Role) is not Role role)
         {
             _logger.LogWarning("Role {Role} not found. The maintenance task will not be executed.", _options.Value.Role);
             return;

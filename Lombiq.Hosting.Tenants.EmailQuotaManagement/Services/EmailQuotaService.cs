@@ -10,7 +10,6 @@ using OrchardCore.Users;
 using OrchardCore.Users.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using YesSql;
 
@@ -43,10 +42,10 @@ public class EmailQuotaService : IEmailQuotaService
     public async Task<IEnumerable<string>> GetUserEmailsForEmailReminderAsync()
     {
         var administratorUsers = await _userManager.GetUsersInRoleAsync(OrchardCoreConstants.Roles.Administrator);
-        return administratorUsers.Select(user => (user as User)?.Email);
+        return administratorUsers.SelectWhere(user => (user as User)?.Email);
     }
 
-    public async Task<bool> ShouldEnforceEmailQuotaAsync(string providerName = null) =>
+    public async Task<bool> ShouldEnforceEmailQuotaAsync(string? providerName = null) =>
         await _emailProviderResolver.GetAsync(providerName) switch
         {
             DefaultSmtpEmailProvider => true,

@@ -35,6 +35,12 @@ public class RemoveUsersMaintenanceProvider : MaintenanceProviderBase
 
     public override async Task ExecuteAsync(MaintenanceTaskExecutionContext context)
     {
+        if (string.IsNullOrEmpty(_options.Value.EmailDomain))
+        {
+            throw new InvalidOperationException(
+                $"The {nameof(RemoveUsersMaintenanceOptions)}.{nameof(_options.Value.EmailDomain)} configuration is missing or empty.");
+        }
+
         var users = (await _session.Query<User>().ListAsync())
             .Where(user => user.Email.EndsWith($"@{_options.Value.EmailDomain}", StringComparison.InvariantCulture));
 

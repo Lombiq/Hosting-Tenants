@@ -46,7 +46,7 @@ public class StaggeredTenantWakeUpService : IStaggeredTenantWakeUpService
         _staggeredTenantWakeUpEvents = staggeredTenantWakeUpEvents;
     }
 
-    public async Task<StaggeredTenantWakeUpPart> RunStaggeredTenantWakeUpAsync(bool newVersion = false)
+    public async Task<StaggeredTenantWakeUpPart?> RunStaggeredTenantWakeUpAsync(bool newVersion = false)
     {
         // Only one thread can run the maintenance at a time, we don't want to run it in parallel. Also, we don't want
         // to run after each other, so we use a SemaphoreSlim to limit the number of concurrent threads to 1 and check

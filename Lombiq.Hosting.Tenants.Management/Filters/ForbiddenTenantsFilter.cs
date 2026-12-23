@@ -32,7 +32,7 @@ public class ForbiddenTenantsFilter : IAsyncActionFilter
         var routeValues = context.ActionDescriptor.RouteValues;
 
         if (!context.HttpContext.Request.Method.EqualsOrdinalIgnoreCase(Http.Post) ||
-            !routeValues["Area"].EqualsOrdinalIgnoreCase($"{nameof(OrchardCore)}.{nameof(OrchardCore.Tenants)}") ||
+            !routeValues["Area"]?.EqualsOrdinalIgnoreCase($"{nameof(OrchardCore)}.{nameof(OrchardCore.Tenants)}") == true ||
 
             !(context.IsMvcRoute(nameof(AdminController.Create), typeof(AdminController).ControllerName()) ||
               context.IsMvcRoute(nameof(AdminController.Edit), typeof(AdminController).ControllerName())) ||
@@ -42,14 +42,14 @@ public class ForbiddenTenantsFilter : IAsyncActionFilter
             return next();
         }
 
-        var forbiddenRequestUrlHosts = _forbiddenTenantsOptions.Value.RequestUrlHosts;
+        var forbiddenRequestUrlHosts = _forbiddenTenantsOptions.Value.RequestUrlHosts?.AsList();
 
-        if (forbiddenRequestUrlHosts != null && forbiddenRequestUrlHosts.Any())
+        if (forbiddenRequestUrlHosts?.Count > 0)
         {
             var requestUrlHost = context.HttpContext.Request.Form[nameof(CreateApiViewModel.RequestUrlHost)].ToString();
             var hosts = requestUrlHost.Split(',').Select(host => host.Trim());
 
-            var unacceptableHostnames = hosts.Where(hostname => forbiddenRequestUrlHosts.Contains(hostname)).ToList();
+            var unacceptableHostnames = hosts.Where(forbiddenRequestUrlHosts.Contains).ToList();
 
             if (unacceptableHostnames.Count != 0)
             {

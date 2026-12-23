@@ -60,9 +60,7 @@ public sealed class TenantLoginController : Controller
         var defaultShell = await _shellHost.GetScopeAsync(ShellSettings.DefaultShellName);
         var tenantLoginPasswordValidator = defaultShell?.ServiceProvider.GetService<ITenantLoginPasswordValidator>();
 
-        if (defaultShell == null ||
-            tenantLoginPasswordValidator == null ||
-            !tenantLoginPasswordValidator.ValidatePassword(password))
+        if (tenantLoginPasswordValidator?.ValidatePassword(password) != true)
         {
             return NotFound();
         }

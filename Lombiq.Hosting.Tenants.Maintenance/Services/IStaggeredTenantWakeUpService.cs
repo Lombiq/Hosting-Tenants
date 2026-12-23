@@ -13,7 +13,7 @@ public interface IStaggeredTenantWakeUpService
     /// Starts the maintenance process for all running tenants (except the default one) in a staggered manner, with a
     /// delay between each batch of tenants.
     /// </summary>
-    Task<StaggeredTenantWakeUpPart> RunStaggeredTenantWakeUpAsync(bool newVersion = false);
+    Task<StaggeredTenantWakeUpPart?> RunStaggeredTenantWakeUpAsync(bool newVersion = false);
 
     /// <summary>
     /// Gets or creates the staggered tenant wake-up content item. This is done to avoid creating the staggered tenant wake-up
