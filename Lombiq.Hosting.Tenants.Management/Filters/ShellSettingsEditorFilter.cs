@@ -44,7 +44,7 @@ public sealed class ShellSettingsEditorFilter : IAsyncResultFilter
             return;
         }
 
-        (context.Controller as Controller)!.TempData.TryGetValue("ValidationErrorJson", out var validationErrorJson);
+        (context.Controller as Controller).TempData.TryGetValue("ValidationErrorJson", out var validationErrorJson);
 
         var editableItems = shellSettings.ShellConfiguration.AsJsonNode();
         var editorJson = string.IsNullOrEmpty(validationErrorJson?.ToString())

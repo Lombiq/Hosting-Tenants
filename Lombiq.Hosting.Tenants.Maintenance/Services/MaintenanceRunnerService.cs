@@ -23,13 +23,13 @@ public class MaintenanceRunnerService : ModularTenantEvents
         _maintenanceManagerLazy = maintenanceManagerLazy;
     }
 
-    public override async Task ActivatedAsync()
+    public override Task ActivatedAsync()
     {
-        if (_shellSettings.State != TenantState.Running) return;
+        if (_shellSettings.State != TenantState.Running) return Task.CompletedTask;
 
         _logger.LogDebug(
             "Executing maintenance tasks on shell '{ShellName}'.",
             _shellSettings.Name);
-        await _maintenanceManagerLazy.Value.ExecuteMaintenanceTasksAsync();
+        return _maintenanceManagerLazy.Value.ExecuteMaintenanceTasksAsync();
     }
 }

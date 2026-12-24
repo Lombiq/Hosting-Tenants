@@ -9,6 +9,7 @@ using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 using OrchardCore.Users;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using static Lombiq.Hosting.Tenants.Admin.Login.Constants.FeatureNames;
@@ -46,7 +47,10 @@ public sealed class TenantLoginController : Controller
     }
 
     [HttpPost]
-    // This is necessary because requests for this action will come from the Default tenant.
+    [SuppressMessage(
+        "Security",
+        "S4502:CSRF protections should not be disabled",
+        Justification = "This cross-tenant POST requires an explicit login credential validated by the Default tenant, not a browser cookie.")]
     [IgnoreAntiforgeryToken]
     public async Task<IActionResult> Index(string password)
     {
