@@ -100,7 +100,7 @@ public class ReportingHealthCheckService : HealthCheckService
             LogNotHealthy(logger, report);
         }
 
-        await session.SaveAsync(tenantHealth);
+        await session.SaveAsync(tenantHealth, cancellationToken: cancellationToken);
         await session.SaveChangesAsync(cancellationToken);
     }
 

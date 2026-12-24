@@ -135,7 +135,7 @@ public static class TestCaseUITestContextExtensions
             var userManager = serviceProvider.GetRequiredService<UserManager<IUser>>();
 
             var testUser = (User)await userManager.FindByNameAsync(TestUser.UserName);
-            testUser!.UserName.ShouldBe(TestUser.UserName);
+            testUser.UserName.ShouldBe(TestUser.UserName);
             testUser.Email.ShouldBe(TestUser.Email);
 
             var foundUser = await userManager.FindByNameAsync(DefaultUser.UserName);

@@ -153,7 +153,7 @@ public class StaggeredTenantWakeUpService : IStaggeredTenantWakeUpService
     private async Task<bool> WaitBeforeNextAsync(StaggeredTenantWakeUpPart staggeredTenantWakeUpPart)
     {
         var waited = TimeSpan.Zero;
-        var delay = TimeSpan.FromSeconds((int)staggeredTenantWakeUpPart.BatchIntervalSeconds.Value!);
+        var delay = TimeSpan.FromSeconds((int)staggeredTenantWakeUpPart.BatchIntervalSeconds.Value);
         var delayCheckInterval = TimeSpan.FromMilliseconds(500);
         while (waited < delay)
         {
@@ -180,7 +180,7 @@ public class StaggeredTenantWakeUpService : IStaggeredTenantWakeUpService
     {
         var allTenants = GetAllRunningTenantSettingsExceptDefault().ToList();
 
-        var take = (int)staggeredTenantWakeUpPart.BatchSize.Value!;
+        var take = (int)staggeredTenantWakeUpPart.BatchSize.Value;
         staggeredTenantWakeUpPart.AllTenantCount = allTenants.Count;
 
         return allTenants.Where(settings => !staggeredTenantWakeUpPart.ProcessedTenantIds.Contains(settings.TenantId))
